@@ -1,3 +1,4 @@
+import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { getProducts } from '../api/productsApi.js'
 import CatalogControls from '../components/CatalogControls.jsx'
@@ -23,8 +24,7 @@ function CatalogPage() {
       try {
         setIsLoading(true)
         setError('')
-        const loadedProducts = await getProducts({ signal: controller.signal })
-        setProducts(loadedProducts)
+        setProducts(await getProducts({ signal: controller.signal }))
       } catch (requestError) {
         if (requestError.name === 'AbortError') return
         setError(requestError.message || 'Не удалось загрузить товары.')
@@ -46,30 +46,20 @@ function CatalogPage() {
   }
 
   if (isLoading) {
-    return <main className="app-main"><section className="catalog-page"><p className="status-message">Загрузка товаров...</p></section></main>
+    return <main className="app-main"><Box sx={{ display: 'grid', placeItems: 'center', minHeight: 240 }}><CircularProgress /><Typography sx={{ mt: 2 }}>Загрузка товаров...</Typography></Box></main>
   }
 
   if (error) {
-    return (
-      <main className="app-main"><section className="catalog-page">
-        <h2>Не удалось загрузить каталог</h2>
-        <p className="status-message status-message--error">{error}</p>
-        <button className="button-link" type="button" onClick={() => setReloadKey((key) => key + 1)}>Попробовать снова</button>
-      </section></main>
-    )
+    return <main className="app-main"><Stack spacing={2}><Alert severity="error">Не удалось загрузить каталог: {error}</Alert><Button variant="contained" type="button" onClick={() => setReloadKey((key) => key + 1)}>Попробовать снова</Button></Stack></main>
   }
 
   return (
     <main className="app-main">
-      <section className="catalog-page">
-        <div className="catalog-page__header">
-          <h2>Каталог товаров</h2>
-          <p>Найдено товаров: <strong>{visibleProducts.length}</strong></p>
-          <p>Добавлено товаров: <strong>{addedCount}</strong></p>
-        </div>
+      <Stack spacing={3}>
+        <Box><Typography variant="h4" component="h2" gutterBottom>Каталог товаров</Typography><Typography>Найдено товаров: <strong>{visibleProducts.length}</strong></Typography><Typography>Добавлено товаров: <strong>{addedCount}</strong></Typography></Box>
         <CatalogControls searchQuery={searchQuery} selectedCategory={selectedCategory} sortType={sortType} onSearchChange={setSearchQuery} onCategoryChange={setSelectedCategory} onSortChange={setSortType} />
         <ProductList products={visibleProducts} onAddToCart={handleAddToCart} />
-      </section>
+      </Stack>
     </main>
   )
 }
