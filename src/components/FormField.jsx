@@ -1,33 +1,7 @@
-function FormField({
-  label,
-  name,
-  type = 'text',
-  value,
-  error,
-  onChange,
-  placeholder = '',
-  as = 'input',
-}) {
-  const fieldId = `order-${name}`
-  const errorId = `${fieldId}-error`
-  const commonProps = {
-    id: fieldId,
-    name,
-    value,
-    onChange,
-    placeholder,
-    'aria-invalid': error ? 'true' : undefined,
-    'aria-describedby': error ? errorId : undefined,
-    className: error ? 'form-field__control form-field__control--error' : 'form-field__control',
-  }
+import { TextField } from '@mui/material'
 
-  return (
-    <div className="form-field">
-      <label className="form-field__label" htmlFor={fieldId}>{label}</label>
-      {as === 'textarea' ? <textarea {...commonProps} rows="4" /> : <input {...commonProps} type={type} />}
-      {error && <p className="form-field__error" id={errorId}>{error}</p>}
-    </div>
-  )
+function FormField({ label, name, type = 'text', value, error, onChange, placeholder = '', as = 'input' }) {
+  return <TextField id={`order-${name}`} label={label} name={name} type={type} value={value} onChange={onChange} placeholder={placeholder} error={Boolean(error)} helperText={error || ' '} fullWidth multiline={as === 'textarea'} rows={as === 'textarea' ? 4 : undefined} />
 }
 
 export default FormField
