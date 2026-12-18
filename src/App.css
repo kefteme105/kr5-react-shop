@@ -275,6 +275,20 @@
   font-weight: 600;
 }
 
+.status-message {
+  margin: 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.status-message--error {
+  color: #991b1b;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
 .home-page,
 .cart-page,
 .not-found-page,
